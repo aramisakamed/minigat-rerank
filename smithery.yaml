@@ -1,0 +1,42 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - dbPath
+      - modelBundle
+    properties:
+      dbPath:
+        type: string
+        title: SQLite Graph Database Path
+        description: Path to single-file SQLite WAL graph database.
+        default: "./.minigat/graph.sqlite"
+      modelBundle:
+        type: string
+        title: ONNX Model Bundle Directory
+        description: Local directory containing model_fp32.onnx and runtime_config.json.
+      workspace:
+        type: string
+        title: Allowlisted Workspace Path
+        description: Optional repository directory allowlisted for safe indexing (secret-filtered).
+      readOnly:
+        type: boolean
+        title: Read-Only Mode
+        description: Open the SQLite graph in strict read-only URI mode.
+        default: false
+  commandFunction: |-
+    (config) => {
+      const args = [
+        "--from", "minigat-rerank[mcp]",
+        "minigat-rerank-mcp",
+        "--db", config.dbPath,
+        "--model-bundle", config.modelBundle
+      ];
+      if (config.workspace) {
+        args.push("--workspace", config.workspace);
+      }
+      if (config.readOnly) {
+        args.push("--read-only");
+      }
+      return { command: "uvx", args };
+    }

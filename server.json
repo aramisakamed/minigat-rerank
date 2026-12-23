@@ -1,0 +1,53 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.aramisakamed/minigat-rerank-mcp",
+  "description": "Zero-telemetry local graph RAG & agent-memory MCP server powered by a 1.12 MB ONNX Mini-GATv2 reranker with global abstention gate (pure CPU, zero PyTorch).",
+  "repository": {
+    "url": "https://github.com/aramisakamed/minigat-rerank",
+    "source": "github"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registry_type": "pypi",
+      "identifier": "minigat-rerank",
+      "version": "0.1.1",
+      "runtime_hint": "uvx",
+      "runtime_arguments": [
+        {
+          "type": "named",
+          "name": "--from",
+          "value": "minigat-rerank[mcp]"
+        }
+      ],
+      "package_arguments": [
+        {
+          "type": "positional",
+          "value": "minigat-rerank-mcp"
+        },
+        {
+          "type": "named",
+          "name": "--db",
+          "description": "Path to single-file SQLite WAL knowledge graph database",
+          "is_required": true,
+          "default": "./.minigat/graph.sqlite"
+        },
+        {
+          "type": "named",
+          "name": "--model-bundle",
+          "description": "Path to local ONNX bundle directory (or downloaded Hugging Face bundle)",
+          "is_required": true
+        },
+        {
+          "type": "named",
+          "name": "--workspace",
+          "description": "Allowlisted workspace directory for safe code/SQL/SBOM/docs indexing",
+          "is_required": false
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
