@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.aramisakamed/minigat-rerank-mcp",
   "title": "MiniGAT-Rerank MCP",
-  "description": "Zero-telemetry local graph RAG & agent-memory MCP server powered by a 1.12 MB ONNX Mini-GATv2 reranker with global abstention gate (pure CPU, zero PyTorch).",
+  "description": "1.12 MB ONNX graph-aware RAG & agent-memory MCP server with abstention gate (CPU, zero PyTorch).",
   "repository": {
     "url": "https://github.com/aramisakamed/minigat-rerank",
     "source": "github"
