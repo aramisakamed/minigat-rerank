@@ -1,4 +1,4 @@
-# Launch Posts & Traction Kit — `MiniGAT-Rerank` (`v0.1.1`)
+# Launch Posts & Traction Kit — `MiniGAT-Rerank` (`v0.1.2`)
 
 > **Human-review drafts only.** Review, adjust tone if desired, and post manually from your accounts.
 
@@ -37,7 +37,7 @@ Honest numbers & limitations (zero leakage splits):
 Live in-browser WASM ONNX demo (runs the real 1.12 MB model in your browser, no backend):
 https://huggingface.co/spaces/aramiskessler/minigat-rerank-demo
 
-PyPI (`pip install minigat-rerank`), Apache-2.0, plus an optional zero-telemetry stdio MCP server (`minigat-rerank-mcp`). Would love critical feedback on failure cases and edge schemas!
+PyPI (`pip install minigat-rerank`), Apache-2.0, plus an optional zero-telemetry stdio MCP server (`minigat-rerank-mcp`, listed on the official MCP Registry and Glama). Would love critical feedback on failure cases and edge schemas!
 ```
 
 ---
@@ -55,7 +55,7 @@ If you run local RAG or agent memory with small LLMs (3B–8B), two things ruin 
 1. Injecting irrelevant or `deprecated`/superseded chunks into a small context window.
 2. Multi-hop chains where the actual fix/policy is 2–3 edges away and doesn't repeat the query's words.
 
-I just open-sourced **MiniGAT-Rerank** (`v0.1.1`, Apache-2.0) — a tiny `281k`-parameter dense masked **GATv2 + Global Abstention Gate** exported to ONNX so you don't need PyTorch or `transformers` in production:
+I just open-sourced **MiniGAT-Rerank** (`v0.1.2`, Apache-2.0) — a tiny `281k`-parameter dense masked **GATv2 + Global Abstention Gate** exported to ONNX so you don't need PyTorch or `transformers` in production:
 
 - **Live in-browser WASM demo (runs the real 1.12 MB ONNX file locally in your tab):** https://huggingface.co/spaces/aramiskessler/minigat-rerank-demo
 - **GitHub:** https://github.com/aramisakamed/minigat-rerank
@@ -101,7 +101,7 @@ Cross-encoders grandes (como BGE-reranker-v2-m3, 568M) são ótimos em texto sol
 2️⃣ Temporalidade e Contradição: quando uma regra v2 substitui ou contradiz uma v1 quase idêntica no texto, até modelos de 568M vazam o nó obsoleto no Top-3 ~100% das vezes.
 3️⃣ Abstenção real (Zero Noise): forçar <5% de falsos positivos fora de domínio só com threshold escalar derruba o recall em queries válidas.
 
-Acabei de abrir em Apache-2.0 o MiniGAT-Rerank (v0.1.1) — um reranker híbrido graph-aware ultraleve em ONNX puro para CPU (ZERO PyTorch e ZERO transformers em runtime):
+Acabei de abrir em Apache-2.0 o MiniGAT-Rerank (v0.1.2) — um reranker híbrido graph-aware ultraleve em ONNX puro para CPU (ZERO PyTorch e ZERO transformers em runtime):
 
 ⚡ Módulo Mini-GATv2: 1.12 MB em FP32 (0.37 MB INT8), 281k parâmetros
 ⚡ Latência CPU: ~3 ms no modo Ultra-Leve (74.7 MB RAM) — mais de 4.000× mais rápido que BGE-v2-m3 em CPU
