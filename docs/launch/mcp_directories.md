@@ -7,7 +7,7 @@ Verified submission steps for listing `minigat-rerank-mcp` across the major MCP 
 ## 1. Glama (`https://glama.ai/mcp/servers`) — Do This First!
 > Submitting to Glama first unlocks the listing badge required by `punkpeye/awesome-mcp-servers`.
 
-- **Submit URL:** https://glama.ai/mcp/servers/submit
+- **Submit URL:** https://glama.ai/mcp/servers → click the **"Add Server"** button on the page (modal)
 - **GitHub URL:** `https://github.com/aramisakamed/minigat-rerank`
 - **Category:** `Memory` / `Developer Tools`
 - **Security highlights to note in form:**
