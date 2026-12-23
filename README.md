@@ -170,6 +170,13 @@ Then paste into **Claude Code** (`.mcp.json`), **Cursor** (`.cursor/mcp.json`), 
 **6 Tools:** `graph_retrieve`, `graph_index_workspace` (`code_ast`, `sql_schema`, `sbom_cve`, `docs`), `graph_upsert_knowledge`, `graph_feedback`, `graph_explain_path`, `graph_maintain`
 **2 Resources:** `minigat://stats`, `minigat://conflicts`
 
+### MCP Directories & Inspection
+
+- **Official MCP Registry:** [`io.github.aramisakamed/minigat-rerank-mcp`](https://registry.modelcontextprotocol.io/v0/servers?search=minigat-rerank)
+- **Glama MCP Directory:** browse tools, check the quality score, or test online with [MCP Inspector](https://glama.ai/mcp/inspector) on the [MiniGAT-Rerank MCP Glama page](https://glama.ai/mcp/servers/aramisakamed/minigat-rerank):
+
+[![MiniGAT-Rerank MCP server](https://glama.ai/mcp/servers/aramisakamed/minigat-rerank/badges/score.svg)](https://glama.ai/mcp/servers/aramisakamed/minigat-rerank)
+
 ---
 
 ## Architecture (ONNX-First Dense Masked GATv2, `N ≤ 64`)
