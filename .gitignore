@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+artifacts/
+*.onnx
+*.onnx.data
+*.pt
+*.pth
+*.sqlite
+*.db
+dist/
+build/
+*.egg-info/

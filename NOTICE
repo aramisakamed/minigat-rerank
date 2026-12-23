@@ -1,0 +1,27 @@
+MiniGAT-Rerank
+Copyright 2026 Aramis Kessler Agostini / AKAMED (akamed@akamed.com.br)
+
+This product is licensed under the Apache License, Version 2.0.
+Source repository: https://github.com/aramisakamed/minigat-rerank
+Model artifacts:   https://huggingface.co/aramiskessler/minigat-rerank-v0.1.0
+
+===========================================================================
+Upstream Model & Third-Party Notices
+===========================================================================
+
+1. cross-encoder/ms-marco-MiniLM-L-6-v2 (Hybrid Mode Stage-1 ONNX INT8)
+   - Source: https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2
+   - License: Apache License, Version 2.0 (Sentence-Transformers / UKP Lab)
+   - Packaged under `minilm_l6/` in the Hugging Face release bundle as an
+     ONNX dynamically quantized INT8 export (`model_int8.onnx`) together with
+     its standalone Rust tokenizer (`tokenizer.json`) for zero-PyTorch CPU
+     inference.
+
+2. Public Multi-Hop Evaluation Datasets (not redistributed; referenced for
+   reproducible training/evaluation splits):
+   - HotpotQA: Yang et al., "HotpotQA: A Dataset for Diverse, Explainable
+     Multi-hop Question Answering", EMNLP 2018 (CC BY-SA 4.0).
+   - MuSiQue: Trivedi et al., "MuSiQue: Multihop Questions via Single-hop
+     Question Composition", TACL 2022 (CC BY 4.0).
+   - MultiHop-RAG: Tang & Yang, "MultiHop-RAG: Benchmarking
+     Retrieval-Augmented Generation for Multi-Hop Queries", 2024.

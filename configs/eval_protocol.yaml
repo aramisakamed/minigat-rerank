@@ -1,0 +1,41 @@
+seed: 42
+max_nodes: 64
+top_k_recall: 3
+top_k_rank: 5
+
+slices:
+  - single_hop
+  - multi_hop
+  - temporal_contradiction
+  - unanswerable_cross_domain
+
+datasets:
+  synthetic:
+    num_graphs_per_domain: 80
+    queries_per_graph: 10
+    split_ratios:
+      train: 0.70
+      val: 0.15
+      test: 0.15
+    slice_weights:
+      single_hop: 0.20
+      multi_hop: 0.35
+      temporal_contradiction: 0.15
+      unanswerable_cross_domain: 0.30
+  public:
+    hotpotqa_max_train: 600
+    hotpotqa_max_val: 150
+    hotpotqa_max_test: 150
+    musique_max_train: 600
+    musique_max_val: 150
+    musique_max_test: 150
+    multihop_rag_max_val: 120
+    multihop_rag_max_test: 180
+
+baselines:
+  minilm_model_id: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  bge_model_id: "BAAI/bge-reranker-v2-m3"
+  latency_warmup: 5
+  latency_sample_size: 40
+  bge_latency_sample_size: 12
+  target_fpir_max: 0.05

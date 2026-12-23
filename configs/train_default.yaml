@@ -1,0 +1,23 @@
+seed: 42
+max_nodes: 64
+model:
+  hidden_dim: 96
+  num_layers: 3
+  num_heads: 4
+  dropout: 0.15
+  edge_emb_dim: 16
+  use_edge_types: true
+  use_abstention_head: true
+
+loss:
+  multi_hop_pos_weight: 1.5
+  deprecated_penalty_weight: 1.25
+  abstain_fp_weight: 2.5
+  abstain_lambda: 0.6
+
+optimizer:
+  lr: 0.0015
+  weight_decay: 0.01
+  epochs: 35
+  batch_size: 32
+  early_stopping_patience: 7

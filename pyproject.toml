@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minigat-rerank"
+version = "0.1.0"
+description = "Ultralight graph-aware hybrid reranker (Mini-GATv2 + Global Abstention Gate) for multi-hop, temporal, and agent-memory RAG on CPU."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+    { name = "Aramis Kessler Agostini / AKAMED", email = "akamed@akamed.com.br" },
+]
+requires-python = ">=3.11"
+keywords = ["rag", "reranker", "gnn", "gatv2", "onnx", "multi-hop", "agent-memory", "mcp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# Lean zero-PyTorch / zero-transformers runtime dependencies
+dependencies = [
+    "numpy>=1.26,<3.0",
+    "onnxruntime>=1.19",
+    "tokenizers>=0.19",
+    "huggingface-hub>=0.24",
+    "pyyaml>=6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/aramisakamed/minigat-rerank"
+Repository = "https://github.com/aramisakamed/minigat-rerank"
+Issues = "https://github.com/aramisakamed/minigat-rerank/issues"
+Models = "https://huggingface.co/aramiskessler/minigat-rerank-v0.1.0"
+
+[project.optional-dependencies]
+mcp = [
+    "mcp>=1.0",
+]
+train = [
+    "torch>=2.4",
+    "onnx>=1.16",
+    "onnxscript>=0.1",
+    "scikit-learn>=1.5",
+]
+eval = [
+    "transformers>=4.44",
+    "datasets>=2.20",
+    "sentencepiece>=0.2",
+    "psutil>=6.0",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "mcp>=1.0",
+]
+
+[project.scripts]
+minigat-rerank = "minigat_rerank.cli:main"
+minigat-rerank-mcp = "minigat_rerank.mcp_server.server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["minigat_rerank*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
