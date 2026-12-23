@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "minigat-rerank"
-version = "0.1.1"
+version = "0.1.2"
 description = "Ultralight graph-aware hybrid reranker (Mini-GATv2 + Global Abstention Gate) for multi-hop, temporal, and agent-memory RAG on CPU."
 readme = "README.md"
 license = "Apache-2.0"

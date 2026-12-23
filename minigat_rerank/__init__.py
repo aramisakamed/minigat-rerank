@@ -17,7 +17,7 @@ from minigat_rerank.schema import (
     directed_relation_id,
 )
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 __all__ = [
     "DEFAULT_HF_REPO",
