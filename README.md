@@ -185,3 +185,5 @@ Then paste into **Claude Code** (`.mcp.json`), **Cursor** (`.cursor/mcp.json`), 
 
 Licensed under the **Apache License, Version 2.0** (`LICENSE`, `NOTICE`).
 Copyright 2026 Aramis Kessler Agostini / AKAMED (`akamed@akamed.com.br`).
+
+<!-- mcp-name: io.github.aramisakamed/minigat-rerank-mcp -->
